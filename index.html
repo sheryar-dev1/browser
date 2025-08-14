@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alimcosoft Browser</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Title Bar -->
+    <div class="title-bar">
+        <div class="title-bar-left">
+            <div class="window-controls">
+                <button class="window-control minimize" id="minimizeBtn">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button class="window-control maximize" id="maximizeBtn">
+                    <i class="fas fa-square"></i>
+                </button>
+                <button class="window-control close" id="closeBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="title-bar-center">
+            <div class="browser-logo">
+                <span class="logo-text">Alimcosoft Browser</span>
+            </div>
+            <div class="browser-tabs" id="browserTabs">
+                <!-- Tabs will be dynamically added here -->
+            </div>
+        </div>
+        <div class="title-bar-right">
+            <div class="browser-actions">
+                <button class="action-btn" id="newTabBtn" title="New Tab">
+                    <i class="fas fa-plus"></i>
+                </button>
+                <button class="action-btn" id="bookmarksBtn" title="Bookmarks">
+                    <i class="fas fa-star"></i>
+                </button>
+                <button class="action-btn" id="historyBtn" title="History">
+                    <i class="fas fa-history"></i>
+                </button>
+                <button class="action-btn" id="downloadsBtn" title="Downloads">
+                    <i class="fas fa-download"></i>
+                </button>
+                <button class="action-btn" id="aiBtn" title="AI Assistant">
+                    <i class="fas fa-robot"></i>
+                </button>
+                <button class="action-btn" id="settingsBtn" title="Settings">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <div class="nav-bar">
+        <div class="nav-controls">
+            <button class="nav-btn" id="backBtn" title="Go back">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <button class="nav-btn" id="forwardBtn" title="Go forward">
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            <button class="nav-btn" id="refreshBtn" title="Refresh">
+                <i class="fas fa-redo"></i>
+            </button>
+            <button class="nav-btn" id="homeBtn" title="Home">
+                <i class="fas fa-home"></i>
+            </button>
+        </div>
+        
+        <div class="address-bar-container">
+            <div class="address-bar">
+                <div class="security-indicator" id="securityIndicator">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <input type="text" class="address-input" id="addressInput" placeholder="Search with Alimcosoft Browser or enter a URL">
+                <div class="address-actions">
+                    <button class="address-btn" id="bookmarkBtn" title="Bookmark this page">
+                        <i class="fas fa-star"></i>
+                    </button>
+                    <button class="address-btn" id="menuBtn" title="More">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="nav-actions">
+            <button class="nav-action-btn" id="extensionsBtn" title="Extensions">
+                <i class="fas fa-puzzle-piece"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Webview Container -->
+    <div class="webview-container" id="webviewContainer">
+        <!-- Webviews will be dynamically added here -->
+    </div>
+
+    <!-- Bookmarks Panel -->
+    <div class="bookmarks-panel" id="bookmarksPanel">
+        <div class="panel-header">
+            <h3>Bookmarks</h3>
+            <button class="panel-close" id="bookmarksPanelClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="bookmarks-list" id="bookmarksList">
+            <!-- Bookmarks will be dynamically added here -->
+        </div>
+    </div>
+
+    <!-- History Panel -->
+    <div class="history-panel" id="historyPanel">
+        <div class="panel-header">
+            <h3>History</h3>
+            <div class="panel-actions">
+                <button class="panel-btn" id="clearHistoryBtn">Clear History</button>
+                <button class="panel-close" id="historyPanelClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="history-list" id="historyList">
+            <!-- History items will be dynamically added here -->
+        </div>
+    </div>
+
+    <!-- Downloads Panel -->
+    <div class="downloads-panel" id="downloadsPanel">
+        <div class="panel-header">
+            <h3>Downloads</h3>
+            <button class="panel-close" id="downloadsPanelClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="downloads-list" id="downloadsList">
+            <!-- Downloads will be dynamically added here -->
+        </div>
+    </div>
+
+    <!-- AI Assistant Panel -->
+    <div class="ai-panel" id="aiPanel">
+        <div class="panel-header">
+            <h3>🤖 AI Assistant</h3>
+            <button class="panel-close" id="aiPanelClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="ai-content">
+            <div class="ai-chat" id="aiChat">
+                <div class="ai-message ai-welcome">
+                    <div class="ai-avatar">🤖</div>
+                    <div class="ai-text">
+                        Hi! I'm your AI assistant. I can help you:
+                        <ul>
+                            <li>Search and download images</li>
+                            <li>Find information</li>
+                            <li>Navigate websites</li>
+                            <li>Download files</li>
+                        </ul>
+                        Try: "Download 5 pictures of Shahrukh Khan"
+                    </div>
+                </div>
+            </div>
+            <div class="ai-input-container">
+                <input type="text" class="ai-input" id="aiInput" placeholder="Ask me anything...">
+                <button class="ai-send-btn" id="aiSendBtn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel" id="settingsPanel">
+        <div class="panel-header">
+            <h3>Settings</h3>
+            <button class="panel-close" id="settingsPanelClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="settings-content">
+            <div class="setting-group">
+                <label for="homepageInput">Homepage:</label>
+                <input type="text" id="homepageInput" placeholder="https://www.google.com">
+            </div>
+
+            <div class="setting-group">
+                <label for="themeSelect">Theme:</label>
+                <select id="themeSelect">
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                </select>
+            </div>
+            <div class="setting-group">
+                <button id="saveSettingsBtn" class="save-btn">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Error Overlay -->
+    <div class="error-overlay" id="errorOverlay">
+        <div class="error-content">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3>Page Not Found</h3>
+            <p>The page you're looking for doesn't exist or is unavailable.</p>
+            <button id="errorBackBtn" class="error-btn">Go Back</button>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html> 

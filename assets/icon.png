@@ -1,0 +1,3 @@
+# This is a placeholder for the Chrome icon
+# In a real implementation, you would place a proper PNG icon file here
+# For now, the app will use the default Electron icon 
